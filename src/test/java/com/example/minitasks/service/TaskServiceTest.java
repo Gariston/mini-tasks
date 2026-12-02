@@ -1,6 +1,6 @@
 package com.example.minitasks.service;
 
-import com.example.minitasks.domain.Task;
+import com.example.minitasks.domain.SimpleTask;
 import com.example.minitasks.web.dto.CreateTaskDTO;
 import org.junit.jupiter.api.Test;
 
@@ -15,10 +15,10 @@ class TaskServiceTest {
         // Título con espacios al inicio y al final
         CreateTaskDTO dto = new CreateTaskDTO("   Repasar Spring Boot   ");
 
-        Task result = taskService.createTask(dto);
+        SimpleTask result = taskService.createTask(dto);
 
         // Debe eliminar los espacios exteriores manteniendo los interiores
         assertThat(result.getTitle()).isEqualTo("Repasar Spring Boot");
-        assertThat(result.isCompleted()).isFalse();
+        assertThat(result.isDone()).isFalse();
     }
 }
